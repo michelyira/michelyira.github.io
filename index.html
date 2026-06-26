@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RealHouse Oruro</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.x/css/materialdesignicons.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg-body:#0b0e14;
+    --bg-card:#1a1f29;
+    --bg-panel:#141920;
+    --fg-primary:#e6e1cf;
+    --fg-secondary:#8a9199;
+    --fg-muted:#64748b;
+    --accent-blue:#39bae6;
+    --accent-green:#86b300;
+    --accent-gray:#5c6773;
+    --banner-c1:rgba(20,25,32,.95);
+    --banner-c2:rgba(26,31,41,.95);
+    --glow:rgba(57,186,230,.3);
+}
+
+.light-mode{
+    --bg-body:#f5f5f7;
+    --bg-card:#ffffff;
+    --bg-panel:#e8eaed;
+    --fg-primary:#1d1d1f;
+    --fg-secondary:#6e6e73;
+    --fg-muted:#a1a1aa;
+    --accent-blue:#0071e3;
+    --accent-green:#6b8f00;
+    --accent-gray:#a1a1a6;
+    --banner-c1:rgba(240,242,245,.95);
+    --banner-c2:rgba(255,255,255,.95);
+    --glow:rgba(0,113,227,.25);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg-body);
+    color:var(--fg-primary);
+    padding:20px;
+    transition:background .3s,color .3s;
+}
+
+.agent-banner{
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--banner-c1),
+            var(--banner-c2)
+        );
+
+    border-radius:28px;
+    padding:32px 24px;
+
+    margin-bottom:28px;
+
+    text-align:center;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.35);
+
+    backdrop-filter:blur(10px);
+}
+
+@keyframes agent-pulse{
+    0%,100%{transform:scale(1);filter:brightness(1);}
+    50%{transform:scale(1.015);filter:brightness(1.06);}
+}
+
+.agent-image{
+    width:100%;
+    max-width:450px;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:28px;
+    display:block;
+    margin:auto;
+    animation:agent-pulse 4s ease-in-out infinite;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.35);
+
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-user-drag:none;
+
+    -webkit-touch-callout:none;
+    touch-action:manipulation;
+}
+
+.agent-actions{
+    margin-top:18px;
+
+    display:flex;
+    justify-content:center;
+    gap:18px;
+}
+
+.round-btn{
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;
+
+    font-size:28px;
+
+    color:white;
+
+    transition:.25s;
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,.3);
+}
+
+.round-btn:hover{
+    transform:translateY(-4px);
+}
+
+.whatsapp{
+    background:var(--accent-green);
+}
+
+.facebook{
+    background:var(--accent-blue);
+}
+
+@media(max-width:768px){
+
+    .agent-title{
+        font-size:1.5rem;
+    }
+
+    .social-btn{
+        width:100%;
+    }
+
+    .logo{
+        width:100%;
+    }
+}
+
+.search-wrapper{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.search-box{
+    width:100%;
+    padding:16px 48px;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+    background:var(--bg-panel);
+    color:var(--fg-primary);
+    outline:none;
+    transition:background .3s,color .3s;
+}
+
+.search-box::placeholder{
+    color:var(--fg-muted);
+}
+
+.search-icon{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--fg-secondary);
+    pointer-events:none;
+    font-size:20px;
+}
+
+.clear-btn{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:var(--fg-secondary);
+    cursor:pointer;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    transition:.2s;
+}
+
+.clear-btn:hover{
+    background:rgba(255,255,255,.1);
+    color:var(--fg-primary);
+}
+
+.light-mode .clear-btn:hover{
+    background:rgba(0,0,0,.08);
+}
+
+.onedrive-btn{
+    display:none;
+
+    width:100%;
+    margin-bottom:20px;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:var(--accent-blue);
+    color:white;
+
+    text-decoration:none;
+    text-align:center;
+
+    font-weight:700;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.3);
+
+    transition:.2s;
+}
+
+.onedrive-btn:hover{
+    transform:translateY(-3px);
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:var(--bg-card);
+    border-radius:22px;
+    padding:24px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);
+    transition:background .3s,box-shadow .3s,transform .2s;
+}
+
+.card:hover{
+    box-shadow:
+        0 0 0 1px var(--accent-blue),
+        0 0 16px var(--glow),
+        0 6px 20px rgba(0,0,0,.35);
+    transform:translateY(-4px);
+}
+
+.card:focus-within{
+    box-shadow:
+        0 0 0 2px var(--accent-blue),
+        0 0 24px var(--glow),
+        0 6px 20px rgba(0,0,0,.35);
+    transform:translateY(-4px);
+}
+
+.code{
+    font-size:32px;
+    font-weight:800;
+    color:var(--accent-blue);
+    margin-bottom:8px;
+}
+
+.title{
+    color:var(--fg-primary);
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+    background:var(--bg-body);
+    border-radius:14px;
+    padding:12px;
+}
+
+.label{
+    font-weight:600;
+    color:var(--fg-muted);
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.icon-btn{
+    border:none;
+    text-decoration:none;
+    color:white;
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.icon-btn:hover{
+    transform:scale(1.08);
+}
+
+.web{
+    background:var(--accent-blue);
+}
+
+.map{
+    background:var(--accent-green);
+}
+
+.copy{
+    background:var(--accent-gray);
+}
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--accent-green);
+    color:white;
+    padding:12px 20px;
+    border-radius:14px;
+    display:none;
+    z-index:9999;
+}
+
+.counter{
+    margin-bottom:20px;
+    color:var(--fg-secondary);
+    text-align:center;
+}
+
+.material-icons,.mdi{
+    vertical-align:middle;
+    line-height:1;
+    font-size:inherit;
+}
+
+.theme-toggle{
+    position:fixed;
+    top:16px;
+    right:16px;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.08);
+    background:var(--bg-card);
+    color:var(--fg-primary);
+    cursor:pointer;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 4px 16px rgba(0,0,0,.3);
+    transition:background .3s,color .3s,transform .2s,border-color .3s;
+    backdrop-filter:blur(8px);
+}
+
+.theme-toggle:hover{
+    transform:scale(1.12);
+}
+
+.light-mode .theme-toggle{
+    border-color:rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="agent-banner">
+
+    <img
+        id="agentImage"
+        class="agent-image"
+        src="./agent.jpg"
+        alt="Agente inmobiliario"
+    >
+
+    <div class="agent-actions">
+
+        <a class="round-btn whatsapp"
+           href="https://wa.me/59168817888"
+           target="_blank"
+           title="WhatsApp">
+
+             <span class="mdi mdi-whatsapp"></span>
+
+         </a>
+
+         <a class="round-btn facebook"
+           href="https://www.facebook.com/share/1EXPBMtNNK/"
+           target="_blank"
+           title="Página Facebook">
+
+             <span class="mdi mdi-facebook"></span>
+
+         </a>
+
+    </div>
+
+</div>
+
+<button id="themeToggle" class="theme-toggle" title="Cambiar tema">
+    <span class="material-icons">light_mode</span>
+</button>
+
+<div class="search-wrapper">
+    <span class="material-icons search-icon">search</span>
+    <input
+        id="search"
+        class="search-box"
+        placeholder="Buscar por código, tipo o zona..."
+    >
+    <button id="clearBtn" class="clear-btn" style="display:none">
+        <span class="material-icons">close</span>
+    </button>
+</div>
+
+<a
+    id="onedriveBtn"
+    class="onedrive-btn"
+    href="https://onedrive.live.com/?id=25565FB0F25FF5B1%21sa90cb2bce7fa4bd1905587e7541bb1c3&cid=25565FB0F25FF5B1&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvYy8yNTU2NWZiMGYyNWZmNWIxL0lnQzhzZ3lwLXVmUlM1QlZoLWRVRzdIREFXNl92eGhoazhIbTNLUEFUWEx4Snd3P2U9NTpRMG1FS1Ymc2hhcmluZ3YyPXRydWUmZnJvbVNoYXJlPXRydWUmYXQ9OQ"
+    target="_blank"
+>
+    <span class="material-icons">cloud</span> Abrir OneDrive
+</a>
+
+<div class="counter" id="counter"></div>
+
+<div class="container">
+<div class="card" data-search="00712 – oruro, casa – zona norte">
+<div class="code">00712</div>
+<div class="title">00712 – ORURO, CASA – ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00712-oruro-casa-urbanizacion-milenion-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00712-oruro-casa-urbanizacion-milenion-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/GvFUQ6Mt5SxEosPW9" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/GvFUQ6Mt5SxEosPW9')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00823 – oruro, casa – zona kuchu">
+<div class="code">00823</div>
+<div class="title">00823 – ORURO, CASA – ZONA KUCHU</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00823-oruro-casa-zona-kuchu/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00823-oruro-casa-zona-kuchu/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/mSmYu4zkq37odg7o9" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/mSmYu4zkq37odg7o9')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00824 – oruro, casa – zona sud oeste">
+<div class="code">00824</div>
+<div class="title">00824 – ORURO, CASA – ZONA SUD OESTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00824-oruro-casa-zona-sud-oeste/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00824-oruro-casa-zona-sud-oeste/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/6Syn2UEfzPyNGckb8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/6Syn2UEfzPyNGckb8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00848 – oruro, terreno – zona sud">
+<div class="code">00848</div>
+<div class="title">00848 – ORURO, TERRENO – ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00848-oruro-terreno-zona-sud/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00848-oruro-terreno-zona-sud/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/A4a1hbkZd9WKjPJf8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/A4a1hbkZd9WKjPJf8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00867 – oruro, garzonier – zona sud">
+<div class="code">00867</div>
+<div class="title">00867 – ORURO, GARZONIER – ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00867-oruro-garzonier-zona-sud/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00867-oruro-garzonier-zona-sud/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/YKdtu9fyGtvTqSA9A" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/YKdtu9fyGtvTqSA9A')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00897 – oruro, casa – zona cochiraya">
+<div class="code">00897</div>
+<div class="title">00897 – ORURO, CASA – ZONA COCHIRAYA</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00896-oruro-casa-zona-cochiraya/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00896-oruro-casa-zona-cochiraya/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/VJhvjbtDEC1rB1776" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/VJhvjbtDEC1rB1776')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00899 – oruro, casa – zona norte">
+<div class="code">00899</div>
+<div class="title">00899 – ORURO, CASA – ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00897-oruro-casa-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00897-oruro-casa-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/39WGr3dLb2hPuJLu5" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/39WGr3dLb2hPuJLu5')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00917 – oruro, terreno – zona sud">
+<div class="code">00917</div>
+<div class="title">00917 – ORURO, TERRENO – ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00917-oruro-terreno-zona-sud/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00917-oruro-terreno-zona-sud/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/8cMGRVyTnuLRjJ6B9" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/8cMGRVyTnuLRjJ6B9')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00918 – oruro, terreno – zona norte buenas nuevas">
+<div class="code">00918</div>
+<div class="title">00918 – ORURO, TERRENO – ZONA NORTE BUENAS NUEVAS</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00918-oruro-terreno-zona-norte-buenas-nuevas/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00918-oruro-terreno-zona-norte-buenas-nuevas/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/BYnQ5tnNXgNp8gAd8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/BYnQ5tnNXgNp8gAd8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00919 – oruro, terreno – urbanizacion cochiraya">
+<div class="code">00919</div>
+<div class="title">00919 – ORURO, TERRENO – URBANIZACION COCHIRAYA</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00919-oruro-terreno-urbanizacion-cochiraya/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00919-oruro-terreno-urbanizacion-cochiraya/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/hE7doodwEcuEtAj38" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/hE7doodwEcuEtAj38')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00920 – oruro, casa – zona norte">
+<div class="code">00920</div>
+<div class="title">00920 – ORURO, CASA – ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00920-oruro-casa-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00920-oruro-casa-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/bMqQMFy8yTkAvwN9A" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/bMqQMFy8yTkAvwN9A')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00943 – oruro, casa – zona central">
+<div class="code">00943</div>
+<div class="title">00943 – ORURO, CASA – ZONA CENTRAL</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00945-oruro-casa-zona-central/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00945-oruro-casa-zona-central/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/Z5X6DKBweSVgvYwD6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/Z5X6DKBweSVgvYwD6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00944 – oruro, terreno – urbanización porvenir">
+<div class="code">00944</div>
+<div class="title">00944 – ORURO, TERRENO – URBANIZACIÓN PORVENIR</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00946-oruro-terreno-urbanizacion-porvenir/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00946-oruro-terreno-urbanizacion-porvenir/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/VKN4rdLCdCDGaMm7A" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/VKN4rdLCdCDGaMm7A')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00946 – oruro, departamento – zona norte">
+<div class="code">00946</div>
+<div class="title">00946 – ORURO, DEPARTAMENTO – ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00946-oruro-departamento-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00946-oruro-departamento-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/vyzHsgjkYxcaPGhT8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/vyzHsgjkYxcaPGhT8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00973 – oruro, casa – zona cochiraya">
+<div class="code">00973</div>
+<div class="title">00973 – ORURO, CASA – ZONA COCHIRAYA</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00973-oruro-casa-zona-cochiraya/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00973-oruro-casa-zona-cochiraya/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://maps.app.goo.gl/imRjswMf3MDUeS447" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://maps.app.goo.gl/imRjswMf3MDUeS447')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00986 – oruro, casa – zona sud">
+<div class="code">00986</div>
+<div class="title">00986 – ORURO, CASA – ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00986-oruro-casa-zona-sud/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00986-oruro-casa-zona-sud/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/xzYGvPJeKX2C3ffJ6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/xzYGvPJeKX2C3ffJ6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00987 – oruro, casa – zona sud">
+<div class="code">00987</div>
+<div class="title">00987 – ORURO, CASA – ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00987-oruro-casa-zona-urbacion-aurora/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00987-oruro-casa-zona-urbacion-aurora/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/haAcV8wfR68YavGE6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/haAcV8wfR68YavGE6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00989 – oruro, residencial – zona central">
+<div class="code">00989</div>
+<div class="title">00989 – ORURO, RESIDENCIAL – ZONA CENTRAL</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00989-oruro-residencial-zona-central/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00989-oruro-residencial-zona-central/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/qTHrYnmawsh3Kvk18" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/qTHrYnmawsh3Kvk18')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00995 – oruro, terreno – zona san  ana i">
+<div class="code">00995</div>
+<div class="title">00995 – ORURO, TERRENO – ZONA SAN  ANA I</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00995-oruro-terreno-zona-san-ana-i/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00995-oruro-terreno-zona-san-ana-i/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/WzbCxuRTWKB4oCaY7" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/WzbCxuRTWKB4oCaY7')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00996 – oruro, terreno – zona urbanizacion el carmen">
+<div class="code">00996</div>
+<div class="title">00996 – ORURO, TERRENO – ZONA URBANIZACION EL CARMEN</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00996-oruro-terreno-zona-urbanizacion-el-carmen/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00996-oruro-terreno-zona-urbanizacion-el-carmen/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/T5DWpTQeCNa6x6SA8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/T5DWpTQeCNa6x6SA8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00998 – oruro, departamento– zona norte">
+<div class="code">00998</div>
+<div class="title">00998 – ORURO, DEPARTAMENTO– ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00998-oruro-departamento-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00998-oruro-departamento-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/WHZUbufQeLwYj7tK8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/WHZUbufQeLwYj7tK8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="00999 – oruro, terreno – zona urbanizacion estrella de belen">
+<div class="code">00999</div>
+<div class="title">00999 – ORURO, TERRENO – ZONA URBANIZACION ESTRELLA DE BELEN</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00999-oruro-terreno-zona-urbanizacion-estrella-de-belen/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00999-oruro-terreno-zona-urbanizacion-estrella-de-belen/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/2Fn8BABXX8u3PWAx6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/2Fn8BABXX8u3PWAx6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01000 – oruro, terreno – zona ex hacienda socomani">
+<div class="code">01000</div>
+<div class="title">01000 – ORURO, TERRENO – ZONA EX HACIENDA SOCOMANI</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/00996-oruro-terreno-zona-ex-hacienda-socomani/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/00996-oruro-terreno-zona-ex-hacienda-socomani/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/2Fn8BABXX8u3PWAx6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/2Fn8BABXX8u3PWAx6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01003 – oruro, casa – zona mercado kantuta">
+<div class="code">01003</div>
+<div class="title">01003 – ORURO, CASA – ZONA MERCADO KANTUTA</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01003-oruro-casa-zona-mercado-kantuta/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01003-oruro-casa-zona-mercado-kantuta/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/1NbQ794djA8MCF2Q7" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/1NbQ794djA8MCF2Q7')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01007 – oruro, casa – zona central">
+<div class="code">01007</div>
+<div class="title">01007 – ORURO, CASA – ZONA CENTRAL</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01007-oruro-casa-zona-central/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01007-oruro-casa-zona-central/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/tDTfWevk1a7vmL356" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/tDTfWevk1a7vmL356')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01013 – oruro, departamento– zona norte">
+<div class="code">01013</div>
+<div class="title">01013 – ORURO, DEPARTAMENTO– ZONA NORTE</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01013-oruro-departamento-zona-norte/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01013-oruro-departamento-zona-norte/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://maps.app.goo.gl/PePeyZdxd1EW81nd9" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://maps.app.goo.gl/PePeyZdxd1EW81nd9')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01014 – oruro, casa como terreno – zona este urbanizacion villa socavon">
+<div class="code">01014</div>
+<div class="title">01014 – ORURO, CASA COMO TERRENO – ZONA ESTE URBANIZACION VILLA SOCAVON</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01014-oruro-casa-como-terreno-zona-este-urbanizacion-villa-socavon/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01014-oruro-casa-como-terreno-zona-este-urbanizacion-villa-socavon/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/DXHB5oDhz5RhWSas8" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/DXHB5oDhz5RhWSas8')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01015 – oruro, terreno – zona huajara ii">
+<div class="code">01015</div>
+<div class="title">01015 – ORURO, TERRENO – ZONA HUAJARA II</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01015-oruro-terreno-zona-huajara-ii/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01015-oruro-terreno-zona-huajara-ii/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/9SeCDeQMdZhULa7i7" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/9SeCDeQMdZhULa7i7')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01019 – oruro, terreno – zona huajara ii">
+<div class="code">01019</div>
+<div class="title">01019 – ORURO, TERRENO – ZONA HUAJARA II</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01019-oruro-terreno-zona-huajara-ii/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01019-oruro-terreno-zona-huajara-ii/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/h1irigTVcJJnRmHH6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/h1irigTVcJJnRmHH6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01027 – oruro, casa – zona san cristobal">
+<div class="code">01027</div>
+<div class="title">01027 – ORURO, CASA – ZONA SAN CRISTOBAL</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01027-oruro-casa-zona-san-cristobal/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01027-oruro-casa-zona-san-cristobal/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/9C7z6CjSxV6rLMH76" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/9C7z6CjSxV6rLMH76')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01039 – oruro, casa –  zona sud">
+<div class="code">01039</div>
+<div class="title">01039 – ORURO, CASA –  ZONA SUD</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01039-oruro-casa-zona-sud/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01039-oruro-casa-zona-sud/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/DS2rMNvKgk6habSs6" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/DS2rMNvKgk6habSs6')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+<div class="card" data-search="01055 – oruro, casa – zona cala caja">
+<div class="code">01055</div>
+<div class="title">01055 – ORURO, CASA – ZONA CALA CAJA</div>
+<div class="row">
+<div class="label"><span class="material-icons">language</span> Sitio web</div>
+<div class="actions">
+<a class="icon-btn web" href="https://realhouse.com.bo/producto/01055-oruro-casa-zona/" target="_blank" title="Abrir sitio"><span class="material-icons">open_in_new</span></a><button class="icon-btn copy" onclick="copyText('https://realhouse.com.bo/producto/01055-oruro-casa-zona/')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+<div class="row">
+<div class="label"><span class="material-icons">location_on</span> Ubicación</div>
+<div class="actions">
+<a class="icon-btn map" href="https://goo.gl/maps/vv8f2S4wbMNVDjj48" target="_blank" title="Abrir mapa"><span class="material-icons">map</span></a><button class="icon-btn copy" onclick="copyText('https://goo.gl/maps/vv8f2S4wbMNVDjj48')" title="Copiar URL"><span class="material-icons">content_copy</span></button></div>
+</div>
+</div>
+
+</div>
+
+<div id="toast" class="toast">
+<span class="material-icons">check</span> Copiado al portapapeles
+</div>
+
+<script>
+
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".card");
+const counter=document.getElementById("counter");
+const onedriveBtn=document.getElementById("onedriveBtn");
+const clearBtn=document.getElementById("clearBtn");
+
+counter.innerText=`${cards.length} propiedades cargadas`;
+
+/*search.addEventListener("input",()=>{
+
+    const q=search.value.toLowerCase();
+
+    let visibles=0;
+
+    cards.forEach(card=>{
+
+        if(card.dataset.search.includes(q)){
+            card.style.display="block";
+            visibles++;
+        }else{
+            card.style.display="none";
+        }
+
+    });
+
+    counter.innerText=`${visibles} resultados`;
+
+});*/
+
+search.addEventListener("input",()=>{
+
+    const q=search.value.toLowerCase().trim();
+
+    clearBtn.style.display=search.value?"flex":"none";
+
+    onedriveBtn.style.display =
+        q==="onedrive"
+            ? "block"
+            : "none";
+
+    let visibles=0;
+
+    cards.forEach(card=>{
+
+        if(card.dataset.search.includes(q)){
+            card.style.display="block";
+            visibles++;
+        }else{
+            card.style.display="none";
+        }
+
+    });
+
+    counter.innerText=`${visibles} resultados`;
+
+});
+
+clearBtn.addEventListener("click",()=>{
+    search.value="";
+    search.dispatchEvent(new Event("input"));
+    search.focus();
+});
+
+function copyText(text){
+
+    navigator.clipboard.writeText(text);
+
+    const toast=document.getElementById("toast");
+
+    toast.style.display="block";
+
+    setTimeout(()=>{
+        toast.style.display="none";
+    },1500);
+}
+
+const agentImage=document.getElementById("agentImage");
+
+let pressTimer;
+
+agentImage.addEventListener("touchstart",()=>{
+
+    pressTimer=setTimeout(()=>{
+
+        window.open(
+            "https://www.facebook.com/share/1LW4vNHnr6/",
+            "_blank"
+        );
+
+    },800);
+
+});
+
+agentImage.addEventListener("touchend",()=>{
+    clearTimeout(pressTimer);
+});
+
+agentImage.addEventListener("touchmove",()=>{
+    clearTimeout(pressTimer);
+});
+
+agentImage.addEventListener("mousedown",()=>{
+
+    pressTimer=setTimeout(()=>{
+
+        window.open(
+            "https://www.facebook.com/share/1LW4vNHnr6/",
+            "_blank"
+        );
+
+    },800);
+
+});
+
+agentImage.addEventListener("mouseup",()=>{
+    clearTimeout(pressTimer);
+});
+
+agentImage.addEventListener("mouseleave",()=>{
+    clearTimeout(pressTimer);
+});
+
+agentImage.addEventListener("click",()=>{
+    window.open(
+        "https://realhouse.com.bo/",
+        "_blank"
+    );
+});
+
+agentImage.addEventListener("contextmenu",(e)=>{
+    e.preventDefault();
+});
+
+const themeToggle=document.getElementById("themeToggle");
+const themeIcon=themeToggle.querySelector(".material-icons");
+
+if(localStorage.getItem("theme")==="light"){
+    document.body.classList.add("light-mode");
+    themeIcon.textContent="dark_mode";
+}
+
+themeToggle.addEventListener("click",()=>{
+    document.body.classList.toggle("light-mode");
+    const isLight=document.body.classList.contains("light-mode");
+    themeIcon.textContent=isLight?"dark_mode":"light_mode";
+    localStorage.setItem("theme",isLight?"light":"dark");
+});
+
+</script>
+
+</body>
+</html>
